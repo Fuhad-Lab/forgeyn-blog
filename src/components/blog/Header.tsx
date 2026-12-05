@@ -93,7 +93,7 @@ const panels: MegaPanel[] = [
 
 interface HeaderProps {
   onOpenPost: (slug: string) => void;
-  onHome: () => void;
+  onHome: (anchor?: string) => void;
   onOpenSearch: () => void;
 }
 
@@ -118,13 +118,17 @@ export function Header({ onOpenPost, onHome, onOpenSearch }: HeaderProps) {
     setOpenPanel(null);
     setMobileOpen(false);
     if (t.slug) onOpenPost(t.slug);
-    else if (t.anchor) document.getElementById(t.anchor)?.scrollIntoView({ behavior: 'smooth' });
+    else if (t.anchor) panelAnchor(t.anchor);
     else if (t.external) window.open(t.external, '_blank', 'noopener');
   };
 
+  // An anchor resolves in-page on the home route; from an article page
+  // it navigates home and lands on the section.
   const panelAnchor = (a: string) => {
     setOpenPanel(null);
-    document.getElementById(a)?.scrollIntoView({ behavior: 'smooth' });
+    const el = document.getElementById(a);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    else onHome(a);
   };
 
   return (
@@ -238,8 +242,7 @@ export function Header({ onOpenPost, onHome, onOpenSearch }: HeaderProps) {
               </Box>
             ))}
             <Button onClick={() => panelAnchor('whats-new')} sx={{ color: 'text.primary', px: 1.5, fontSize: 14 }}>Feed</Button>
-            <Button onClick={() => panelAnchor('newsletter')} sx={{ color: 'text.primary', px: 1.5, fontSize: 14 }}>Newsletter</Button>
-          </Stack>
+            <Button onClick={() => panelAnchor('newsletter')} sx={{ color: 'text.primary', px: 1.5, fontSize: 14 }}>Newsletter</Button>          </Stack>
 
           <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', ml: 'auto' }}>
             <Tooltip title="Search">
@@ -330,10 +333,10 @@ export function Header({ onOpenPost, onHome, onOpenSearch }: HeaderProps) {
                 ))}
               </MobileAccordion>
             ))}
-            <Button fullWidth sx={{ justifyContent: 'flex-start', fontSize: 15, color: 'text.primary' }} onClick={() => { setMobileOpen(false); document.getElementById('whats-new')?.scrollIntoView({ behavior: 'smooth' }); }}>
+            <Button fullWidth sx={{ justifyContent: 'flex-start', fontSize: 15, color: 'text.primary' }} onClick={() => { setMobileOpen(false); panelAnchor('whats-new'); }}>
               Feed
             </Button>
-            <Button fullWidth sx={{ justifyContent: 'flex-start', fontSize: 15, color: 'text.primary' }} onClick={() => { setMobileOpen(false); document.getElementById('newsletter')?.scrollIntoView({ behavior: 'smooth' }); }}>
+            <Button fullWidth sx={{ justifyContent: 'flex-start', fontSize: 15, color: 'text.primary' }} onClick={() => { setMobileOpen(false); panelAnchor('newsletter'); }}>
               Newsletter
             </Button>
           </Box>

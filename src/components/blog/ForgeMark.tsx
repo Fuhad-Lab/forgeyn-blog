@@ -2,39 +2,54 @@
 
 import SvgIcon from '@mui/material/SvgIcon';
 import Box from '@mui/material/Box';
+import { useColorMode } from './ColorModeProvider';
 
-// The Forgeyn mark: three ink strokes with a blue echo offset — the
-// polygon geometry is the brand's own (carried over verbatim).
-export function ForgeMark({ size = 22, echo = true }: { size?: number; echo?: boolean }) {
+// The Forgeyn mark, verbatim from Forgeyn Studio (arcforge): the
+// three-slice F, geometry carried over exactly. Brand law (the Studio
+// mandate): the mark is DARK INK in light mode and FORGE BLUE in dark
+// mode — everywhere it renders.
+const GEO = {
+  viewBox: 128,
+  stem: '24,110 50,110 72.9,18 46.9,18',
+  top: '73.5,40 101.5,40 121.5,20 78.4,20',
+  mid: '64.5,76 90.5,76 110.5,56 69.5,56',
+};
+
+export const BRAND_INK = '#0A0A0A';
+export const BRAND_BLUE = '#3B82F6';
+
+export function ForgeMark({ size = 22 }: { size?: number }) {
+  const { mode } = useColorMode();
   return (
     <SvgIcon
-      viewBox="0 0 128 128"
+      viewBox={`0 0 ${GEO.viewBox} ${GEO.viewBox}`}
       sx={{ width: size, height: size, display: 'block' }}
       aria-hidden="true"
       focusable="false"
     >
-      <g fill="currentColor">
-        <polygon points="24,110 50,110 72.9,18 46.9,18" />
-        <polygon points="73.5,40 101.5,40 121.5,20 78.4,20" />
-        <polygon points="64.5,76 90.5,76 110.5,56 69.5,56" />
+      <g fill={mode === 'dark' ? BRAND_BLUE : BRAND_INK}>
+        <polygon points={GEO.stem} />
+        <polygon points={GEO.top} />
+        <polygon points={GEO.mid} />
       </g>
-      {echo && (
-        <g fill="#3B82F6" opacity={0.92}>
-          <polygon points="24,110 50,110 72.9,18 46.9,18" transform="translate(4,-2)" />
-          <polygon points="73.5,40 101.5,40 121.5,20 78.4,20" transform="translate(-6,4)" />
-          <polygon points="64.5,76 90.5,76 110.5,56 69.5,56" transform="translate(-4,6)" />
-        </g>
-      )}
     </SvgIcon>
   );
 }
 
 // The header brand lockup: mark + wordmark (Space Grotesk) + tag pill.
-export function BrandLockup({ tag, onHome, compact = false }: { tag?: string; onHome: () => void; compact?: boolean }) {
+export function BrandLockup({
+  tag,
+  onHome,
+  compact = false,
+}: {
+  tag?: string;
+  onHome: (anchor?: string) => void;
+  compact?: boolean;
+}) {
   return (
     <Box
       component="a"
-      href="#content"
+      href="/"
       onClick={(e) => {
         e.preventDefault();
         onHome();

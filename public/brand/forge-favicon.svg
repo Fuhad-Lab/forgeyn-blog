@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<!-- Forgeyn favicon — theme-aware (user fix 2026-09-14):
+     light: WHITE environment + black f · dark: NO environment + blue f
+     (the dark icon is the mark alone — pure transparency, no rectangle).
+     This static file follows prefers-color-scheme (pre-hydration / no-JS);
+     once the app hydrates, SmartFavicon swaps in the exact variant matching
+     the SITE theme (including explicit user overrides). -->
+<style>
+  .env { fill: #FFFFFF; }
+  .mark { fill: #000000; }
+  @media (prefers-color-scheme: dark) {
+    .env { fill: none; }
+    .mark { fill: #3B82F6; }
+  }
+</style>
+<rect class="env" width="128" height="128"/>
+<g class="mark">
+  <polygon points="24.0,110.0 54.0,110.0 76.9,18.0 46.9,18.0"/>
+  <polygon points="81.0,42.0 103.0,42.0 125.0,20.0 86.4,20.0"/>
+  <polygon points="72.0,78.0 92.0,78.0 114.0,56.0 77.5,56.0"/>
+</g>
+</svg>

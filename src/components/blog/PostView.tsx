@@ -63,7 +63,7 @@ export function PostView({ post, onOpenPost, onHome }: Props) {
         <Divider sx={{ my: 5 }} />
         <Button
           startIcon={<ArrowBackRounded />}
-          onClick={() => { onHome(); requestAnimationFrame(() => document.getElementById('latest')?.scrollIntoView()); }}
+          onClick={() => onHome()}
           sx={{ px: 0, fontWeight: 600 }}
         >
           Back to all articles
