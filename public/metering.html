@@ -15,10 +15,7 @@
   <meta property="og:url" content="https://blog.forgeyn.com/metering.html">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary_large_image">
-  <script>(function(){try{var t=localStorage.getItem("forgeyn-blog-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Roboto:wght@400;500&amp;display=swap">
+  <script>(function(){try{var t=localStorage.getItem("forgeyn-blog-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content",t==="dark"?"#161514":"#ffffff");}}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -26,18 +23,18 @@
   <header class="site-header">
     <div class="header-inner">
       <button id="menu-open" class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="mobile-menu">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
+        <span class="msr" aria-hidden="true">menu</span>
       </button>
-      <a class="brand" href="index.html">Forgeyn<span class="brand__dot" aria-hidden="true"></span><span class="brand__tag">News from Forgeyn</span></a>
+      <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 128 128" fill="none" aria-hidden="true"><g class="mark-ink" fill="currentColor"><polygon points="24,110 50,110 72.9,18 46.9,18"/><polygon points="73.5,40 101.5,40 121.5,20 78.4,20"/><polygon points="64.5,76 90.5,76 110.5,56 69.5,56"/></g><g class="mark-blue" fill="#3B82F6"><polygon points="24,110 50,110 72.9,18 46.9,18"/><polygon points="73.5,40 101.5,40 121.5,20 78.4,20"/><polygon points="64.5,76 90.5,76 110.5,56 69.5,56"/></g></svg><span class="brand__word">Forgeyn</span><span class="brand__tag">News</span></a>
       <nav class="main-nav" aria-label="Primary">
         <ul class="nav-list">
         <li class="nav-item nav-item--panel">
-          <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-panel-platform">Platform &amp; tools <svg class="nav-link__chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg></button>
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-panel-platform">Platform &amp; tools <span class="msr nav-link__chevron" aria-hidden="true">expand_more</span></button>
           <div class="nav-panel" id="nav-panel-platform">
             <div class="panel-inner">
               <div class="panel-head">
                 <h3 class="panel-title">Platform &amp; tools</h3>
-                <a class="see-all" href="index.html#latest">See all <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></a>
+                <a class="see-all" href="index.html#latest">See all <span class="msr" aria-hidden="true">arrow_forward</span></a>
               </div>
               <div class="panel-groups">
             <div class="panel-group">
@@ -55,18 +52,18 @@
               </div>
               <div class="panel-foot">
                 <p class="panel-foot__label">Learn more</p>
-                <a class="learn-link" href="https://forgeyn.com">The Forgeyn platform <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></a><a class="learn-link" href="index.html#latest">Latest from the blog <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></a>
+                <a class="learn-link" href="https://forgeyn.com">The Forgeyn platform <span class="msr" aria-hidden="true">arrow_forward</span></a><a class="learn-link" href="index.html#latest">Latest from the blog <span class="msr" aria-hidden="true">arrow_forward</span></a>
               </div>
             </div>
           </div>
         </li>
         <li class="nav-item nav-item--panel">
-          <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-panel-products">Products <svg class="nav-link__chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg></button>
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-panel-products">Products <span class="msr nav-link__chevron" aria-hidden="true">expand_more</span></button>
           <div class="nav-panel" id="nav-panel-products">
             <div class="panel-inner">
               <div class="panel-head">
                 <h3 class="panel-title">Products</h3>
-                <a class="see-all" href="index.html#latest">See all <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></a>
+                <a class="see-all" href="index.html#latest">See all <span class="msr" aria-hidden="true">arrow_forward</span></a>
               </div>
               <div class="panel-groups">
             <div class="panel-group">
@@ -84,18 +81,18 @@
               </div>
               <div class="panel-foot">
                 <p class="panel-foot__label">Learn more</p>
-                <a class="learn-link" href="https://forgeyn.com">See the platform <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></a><a class="learn-link" href="studio.html">Forgeyn Studio is live <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></a>
+                <a class="learn-link" href="https://forgeyn.com">See the platform <span class="msr" aria-hidden="true">arrow_forward</span></a><a class="learn-link" href="studio.html">Forgeyn Studio is live <span class="msr" aria-hidden="true">arrow_forward</span></a>
               </div>
             </div>
           </div>
         </li>
         <li class="nav-item nav-item--panel">
-          <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-panel-company">Company news <svg class="nav-link__chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg></button>
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="nav-panel-company">Company news <span class="msr nav-link__chevron" aria-hidden="true">expand_more</span></button>
           <div class="nav-panel" id="nav-panel-company">
             <div class="panel-inner">
               <div class="panel-head">
                 <h3 class="panel-title">Company news</h3>
-                <a class="see-all" href="index.html#whats-new">See all <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></a>
+                <a class="see-all" href="index.html#whats-new">See all <span class="msr" aria-hidden="true">arrow_forward</span></a>
               </div>
               <div class="panel-groups">
             <div class="panel-group">
@@ -119,7 +116,7 @@
               </div>
               <div class="panel-foot">
                 <p class="panel-foot__label">Learn more</p>
-                <a class="learn-link" href="https://forgeyn.com">About Forgeyn <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></a><a class="learn-link" href="fsp.html">Read the FSP announcement <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></a>
+                <a class="learn-link" href="https://forgeyn.com">About Forgeyn <span class="msr" aria-hidden="true">arrow_forward</span></a><a class="learn-link" href="fsp.html">Read the FSP announcement <span class="msr" aria-hidden="true">arrow_forward</span></a>
               </div>
             </div>
           </div>
@@ -130,29 +127,30 @@
       </nav>
       <div class="header-actions">
         <button class="icon-btn" type="button" data-search-open aria-label="Search">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m16.6 16.6 4.4 4.4"/></svg>
+          <span class="msr" aria-hidden="true">search</span>
         </button>
         <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.1A8.6 8.6 0 1 1 9.9 3.4a7 7 0 0 0 10.7 10.7Z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
+          <span class="msr icon-moon" aria-hidden="true">dark_mode</span><span class="msr icon-sun" aria-hidden="true">light_mode</span>
         </button>
         <button class="region-btn" type="button" data-region-toggle aria-expanded="false" aria-controls="region-menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.7 2.5 4.2 5.7 4.2 9S14.7 18.5 12 21c-2.7-2.5-4.2-5.7-4.2-9S9.3 5.5 12 3Z"/></svg><span>Global (English)</span>
+          <span class="msr" aria-hidden="true">language</span><span>Global (English)</span>
         </button>
         <div class="region-menu" id="region-menu">
-          <p class="region-menu__current">Global (English) <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6.5-10.5 11L4 12"/></svg></p>
+          <p class="region-menu__current">Global (English) <span class="msr" aria-hidden="true">check</span></p>
           <p class="region-menu__note">The Forgeyn blog is published in English, worldwide.</p>
-          <a class="region-menu__link" href="https://forgeyn.com">Visit forgeyn.com <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></a>
+          <a class="region-menu__link" href="https://forgeyn.com">Visit forgeyn.com <span class="msr" aria-hidden="true">arrow_forward</span></a>
         </div>
+        <a class="header-cta" href="https://forgeyn.com">Start building</a>
       </div>
     </div>
     <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
       <div class="mobile-menu__bar">
-        <a class="brand" href="index.html">Forgeyn<span class="brand__dot" aria-hidden="true"></span></a>
-        <button id="menu-close" class="icon-btn" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button>
+        <a class="brand" href="index.html"><svg class="brand__mark" viewBox="0 0 128 128" fill="none" aria-hidden="true"><g class="mark-ink" fill="currentColor"><polygon points="24,110 50,110 72.9,18 46.9,18"/><polygon points="73.5,40 101.5,40 121.5,20 78.4,20"/><polygon points="64.5,76 90.5,76 110.5,56 69.5,56"/></g><g class="mark-blue" fill="#3B82F6"><polygon points="24,110 50,110 72.9,18 46.9,18"/><polygon points="73.5,40 101.5,40 121.5,20 78.4,20"/><polygon points="64.5,76 90.5,76 110.5,56 69.5,56"/></g></svg><span class="brand__word">Forgeyn</span></a>
+        <button id="menu-close" class="icon-btn" type="button" aria-label="Close menu"><span class="msr" aria-hidden="true">close</span></button>
       </div>
       <nav class="mobile-menu__body" aria-label="Mobile">
         <div class="mm-acc">
-          <button class="mm-link" type="button" aria-expanded="false" aria-controls="mm-sub-1">Platform &amp; tools <svg class="mm-link__chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg></button>
+          <button class="mm-link" type="button" aria-expanded="false" aria-controls="mm-sub-1">Platform &amp; tools <span class="msr mm-link__chevron" aria-hidden="true">expand_more</span></button>
           <div class="mm-sub" id="mm-sub-1">
             <div class="mm-sub__inner">
               <a href="studio.html">Forgeyn Studio</a><a href="orchestrator.html">Task orchestrator</a><a href="fsp.html">FSP</a><a href="https://forgeyn.com">Engine</a>
@@ -160,7 +158,7 @@
           </div>
         </div>
         <div class="mm-acc">
-          <button class="mm-link" type="button" aria-expanded="false" aria-controls="mm-sub-2">Products <svg class="mm-link__chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg></button>
+          <button class="mm-link" type="button" aria-expanded="false" aria-controls="mm-sub-2">Products <span class="msr mm-link__chevron" aria-hidden="true">expand_more</span></button>
           <div class="mm-sub" id="mm-sub-2">
             <div class="mm-sub__inner">
               <a href="studio.html">Studio</a><a href="https://forgeyn.com">Previews</a><a href="metering.html">Billing</a><a href="metering.html">Rate card v3</a>
@@ -168,7 +166,7 @@
           </div>
         </div>
         <div class="mm-acc">
-          <button class="mm-link" type="button" aria-expanded="false" aria-controls="mm-sub-3">Company news <svg class="mm-link__chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></svg></button>
+          <button class="mm-link" type="button" aria-expanded="false" aria-controls="mm-sub-3">Company news <span class="msr mm-link__chevron" aria-hidden="true">expand_more</span></button>
           <div class="mm-sub" id="mm-sub-3">
             <div class="mm-sub__inner">
               <a href="index.html#latest">Announcements</a><a href="index.html#whats-new">What's new</a><a href="metering.html">How we meter agent work</a><a href="orchestrator.html">Why we built our own orchestrator</a><a href="https://forgeyn.com">About Forgeyn</a>
@@ -178,8 +176,8 @@
         <a class="mm-link" href="index.html#whats-new">Feed</a>
         <a class="mm-link" href="index.html#newsletter">Newsletter</a>
         <div class="mm-foot">
-          <a class="learn-link" href="https://forgeyn.com">The Forgeyn platform <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></a>
-          <a class="learn-link" href="index.html#latest">Latest from the blog <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15"/><path d="m13.5 6 6 6-6 6"/></svg></a>
+          <a class="learn-link" href="https://forgeyn.com">The Forgeyn platform <span class="msr" aria-hidden="true">arrow_forward</span></a>
+          <a class="learn-link" href="index.html#latest">Latest from the blog <span class="msr" aria-hidden="true">arrow_forward</span></a>
         </div>
       </nav>
     </div>
@@ -197,7 +195,7 @@
           <div class="article-share">
             <a class="share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fblog.forgeyn.com%2Fmetering.html&text=How%20we%20meter%20agent%20work%20now" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.75 3h3.07l-6.71 7.67L22 21h-6.17l-4.83-6.31L5.47 21H2.4l7.17-8.2L2 3h6.33l4.36 5.77L17.75 3Zm-1.08 16.15h1.7L7.5 4.77H5.68l10.99 14.38Z"/></svg> Post to X</a>
             <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fblog.forgeyn.com%2Fmetering.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7.2 8.8H3.9V21h3.3V8.8ZM5.55 3.5a1.95 1.95 0 1 0 0 3.9 1.95 1.95 0 0 0 0-3.9ZM21 13.9c0-3.4-1.82-5-4.23-5-1.95 0-2.83 1.07-3.32 1.83V8.8H10.2V21h3.3v-6.53c0-1.63.31-3.2 2.33-3.2 1.99 0 2.02 1.86 2.02 3.3V21H21v-7.1Z"/></svg> Share on LinkedIn</a>
-            <button class="share-btn" type="button" data-copy-link><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 13.8a5 5 0 0 0 7.1 0l2.9-2.9a5 5 0 0 0-7.1-7.1l-1.4 1.4"/><path d="M13.8 10.2a5 5 0 0 0-7.1 0l-2.9 2.9a5 5 0 0 0 7.1 7.1l1.4-1.4"/></svg> <span class="share-btn__label" aria-live="polite">Copy link</span></button>
+            <button class="share-btn" type="button" data-copy-link><span class="msr" aria-hidden="true">link</span> <span class="share-btn__label" aria-live="polite">Copy link</span></button>
           </div>
         </header>
         <div class="article-body">
@@ -246,7 +244,7 @@
   <footer class="site-footer">
     <div class="page">
       <div class="footer-top">
-        <a class="footer-brand" href="index.html">Forgeyn<span class="brand__dot" aria-hidden="true"></span></a>
+        <a class="footer-brand" href="index.html"><svg class="brand__mark" viewBox="0 0 128 128" fill="none" aria-hidden="true"><g class="mark-ink" fill="currentColor"><polygon points="24,110 50,110 72.9,18 46.9,18"/><polygon points="73.5,40 101.5,40 121.5,20 78.4,20"/><polygon points="64.5,76 90.5,76 110.5,56 69.5,56"/></g><g class="mark-blue" fill="#3B82F6"><polygon points="24,110 50,110 72.9,18 46.9,18"/><polygon points="73.5,40 101.5,40 121.5,20 78.4,20"/><polygon points="64.5,76 90.5,76 110.5,56 69.5,56"/></g></svg><span class="brand__word">Forgeyn</span></a>
         <div class="footer-cols">
           <div class="footer-col">
             <h3>More from Forgeyn</h3>
@@ -282,10 +280,10 @@
     <div class="search-backdrop"></div>
     <div class="search-panel">
       <div class="search-input-row">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m16.6 16.6 4.4 4.4"/></svg>
+        <span class="msr" aria-hidden="true">search</span>
         <label class="visually-hidden" for="search-input">Search articles</label>
         <input class="search-input" id="search-input" type="search" placeholder="Search the Forgeyn blog" autocomplete="off">
-        <button class="icon-btn search-close" type="button" aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button>
+        <button class="icon-btn search-close" type="button" aria-label="Close search"><span class="msr" aria-hidden="true">close</span></button>
       </div>
       <ul class="search-results" id="search-results"></ul>
     </div>
